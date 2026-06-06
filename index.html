@@ -36,7 +36,7 @@ body{background:var(--dark);color:var(--text);font-family:'Inter',sans-serif;min
 .searchbox i{color:var(--muted);font-size:16px}
 .searchbox input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-size:13.5px;font-family:'Inter',sans-serif}
 .searchbox input::placeholder{color:var(--muted)}
-.admin-btn{display:flex;align-items:center;gap:6px;padding:.55rem 1.1rem;border-radius:10px;border:1px solid var(--border2);background:transparent;color:var(--neon);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;font-weight:500;letter-spacing:.05em;transition:.2s;white-space:nowrap}
+.admin-btn{display:none;align-items:center;gap:6px;padding:.55rem 1.1rem;border-radius:10px;border:1px solid var(--border2);background:transparent;color:var(--neon);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;font-weight:500;letter-spacing:.05em;transition:.2s;white-space:nowrap}
 .admin-btn:hover{background:#00f5a012}
 .admin-btn.active{background:var(--neon);color:#000;border-color:var(--neon)}
 
@@ -180,7 +180,7 @@ body{background:var(--dark);color:var(--text);font-family:'Inter',sans-serif;min
 </div>
 
 <script>
-const PASS = "admin123";
+const PASS = "Prince_2026_EverLink_X9@7";
 
 const ICONS = {photo:"ti-photo",ott:"ti-player-play",ext:"ti-puzzle",video:"ti-movie",ai:"ti-robot",dev:"ti-code",music:"ti-music",other:"ti-link"};
 const COLORS = {photo:"#00d4ff",ott:"#ff4d6d",ext:"#00f5a0",video:"#a78bfa",ai:"#fbbf24",dev:"#60a5fa",music:"#f472b6",other:"#94a3b8"};
@@ -336,5 +336,18 @@ function deleteTool(e,id){
   saveTools(); buildCats(); render(); renderStats();
 }
 
+
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+    const btn = document.getElementById('adminToggle');
+    if (btn.style.display === 'flex') {
+      btn.style.display = 'none';
+    } else {
+      btn.style.display = 'flex';
+    }
+  }
+});
+
 loadTools();
+
 </script>
